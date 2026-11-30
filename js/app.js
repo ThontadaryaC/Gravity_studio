@@ -590,6 +590,7 @@ function initMobileMenu() {
   function openMobileNav() {
     navLinks.classList.add('mobile-open');
     document.body.classList.add('mobile-nav-lock');
+    mobileMenuBtn.classList.add('menu-active');
     if (openIcon && closeIcon) {
       openIcon.style.display = 'none';
       closeIcon.style.display = 'block';
@@ -599,6 +600,7 @@ function initMobileMenu() {
   function closeMobileNav() {
     navLinks.classList.remove('mobile-open');
     document.body.classList.remove('mobile-nav-lock');
+    mobileMenuBtn.classList.remove('menu-active');
     const dropdownItem = document.querySelector('.nav-dropdown-item');
     if (dropdownItem) dropdownItem.classList.remove('is-open');
     if (openIcon && closeIcon) {
@@ -5591,12 +5593,16 @@ function initPortalAuth() {
     }
 
     if (!session || (!session.email && !session.username)) {
-      // User is NOT logged in: Display "Sign In" text button
+      // User is NOT logged in: Display "Sign In" text button (with compact mobile icon)
       if (sidebarAdminBtn) sidebarAdminBtn.style.display = 'none';
       loginBtn.className = 'header-signin-btn';
-      loginBtn.innerHTML = 'Sign In';
+      loginBtn.innerHTML = `
+        <span class="signin-text">Sign In</span>
+        <span class="signin-mobile-avatar" aria-hidden="true"><i data-lucide="user"></i></span>
+      `;
       loginBtn.setAttribute('data-tooltip', 'Portal Sign-In');
       loginBtn.setAttribute('aria-label', 'Open Login Portal');
+      if (window.lucide) lucide.createIcons();
       return;
     }
 
