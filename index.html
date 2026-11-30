@@ -371,6 +371,16 @@
     <div class="header-nav-center">
       <nav class="nav-pill-capsule" aria-label="Main Navigation">
         <ul class="nav-links">
+          <!-- Mobile Drawer Header (shown only on mobile/tablet drawer) -->
+          <li class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">
+              <span class="drawer-brand-badge">ECOSYSTEM</span>
+              <span class="drawer-brand-title">Antigravity Studios</span>
+            </div>
+            <button class="mobile-drawer-close-btn" id="mobile-drawer-close-btn" type="button" aria-label="Close Navigation">
+              <i data-lucide="x"></i>
+            </button>
+          </li>
           <li><a href="#hero" class="nav-pill-link active">Home</a></li>
           <li><a href="#services" class="nav-pill-link">Services</a></li>
           <li><a href="#work" class="nav-pill-link">Our Work</a></li>
@@ -491,6 +501,9 @@
       </button>
     </div>
   </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
 
   <!-- MAIN CONTAINER -->
   <main>

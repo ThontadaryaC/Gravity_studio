@@ -582,6 +582,8 @@ function initThemeToggle() {
 function initMobileMenu() {
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+  const drawerCloseBtn = document.getElementById('mobile-drawer-close-btn');
   if (!mobileMenuBtn || !navLinks) return;
 
   const openIcon = mobileMenuBtn.querySelector('.menu-open-icon');
@@ -589,16 +591,22 @@ function initMobileMenu() {
 
   function openMobileNav() {
     navLinks.classList.add('mobile-open');
+    if (backdrop) backdrop.classList.add('active');
     document.body.classList.add('mobile-nav-lock');
     mobileMenuBtn.classList.add('menu-active');
     if (openIcon && closeIcon) {
       openIcon.style.display = 'none';
       closeIcon.style.display = 'block';
     }
+    // Re-initialize Lucide icons in drawer if needed
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
   }
 
   function closeMobileNav() {
     navLinks.classList.remove('mobile-open');
+    if (backdrop) backdrop.classList.remove('active');
     document.body.classList.remove('mobile-nav-lock');
     mobileMenuBtn.classList.remove('menu-active');
     const dropdownItem = document.querySelector('.nav-dropdown-item');
@@ -618,6 +626,21 @@ function initMobileMenu() {
     }
   });
 
+  if (drawerCloseBtn) {
+    drawerCloseBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMobileNav();
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileNav();
+    });
+  }
+
   // Close menu when clicking on any link
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
@@ -628,9 +651,14 @@ function initMobileMenu() {
   // Close menu when clicking outside
   document.addEventListener('click', (e) => {
     if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-      closeMobileNav();
+      if (navLinks.classList.contains('mobile-open')) {
+        closeMobileNav();
+      }
     }
   });
+
+  // Export close function globally for drawer CTAs
+  window.closeMobileNavDrawer = closeMobileNav;
 }
 
 function initNavDropdown() {
@@ -2865,17 +2893,14 @@ function initPortalAuth() {
   if (mobileDrawerPortalBtn) {
     mobileDrawerPortalBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const navLinksEl = document.querySelector('.nav-links');
-      if (navLinksEl) navLinksEl.classList.remove('mobile-open');
-      document.body.classList.remove('mobile-nav-lock');
-      const mobileBtnEl = document.getElementById('mobile-menu-btn');
-      if (mobileBtnEl) {
-        const oIcon = mobileBtnEl.querySelector('.menu-open-icon');
-        const cIcon = mobileBtnEl.querySelector('.menu-close-icon');
-        if (oIcon && cIcon) {
-          oIcon.style.display = 'block';
-          cIcon.style.display = 'none';
-        }
+      if (typeof window.closeMobileNavDrawer === 'function') {
+        window.closeMobileNavDrawer();
+      } else {
+        const navLinksEl = document.querySelector('.nav-links');
+        if (navLinksEl) navLinksEl.classList.remove('mobile-open');
+        const bdrop = document.getElementById('mobile-nav-backdrop');
+        if (bdrop) bdrop.classList.remove('active');
+        document.body.classList.remove('mobile-nav-lock');
       }
       if (!currentSession) {
         openPortal('user-login');
