@@ -10721,8 +10721,25 @@ body.dark-theme .deck-dot.active {
   text-align: center;
 }
 
+#leadership .section-subtitle {
+  display: block;
+  margin-top: 0.45rem;
+  margin-bottom: 0;
+}
+
 #leadership .leadership-grid {
+  display: flex !important;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+#leadership .exec-card {
+  flex: 1 1 280px;
+  max-width: 340px;
 }
 
 @media (max-width: 768px) {
@@ -12002,6 +12019,24 @@ body:not(.dark-theme) {
 
 body:not(.dark-theme) main section:not(#hero) {
   background-color: transparent;
+}
+
+body:not(.dark-theme) #services {
+  background:
+    linear-gradient(180deg, rgba(251, 242, 228, 0.92) 0%, rgba(251, 242, 228, 0.12) 16%, rgba(251, 242, 228, 0.12) 84%, rgba(251, 242, 228, 0.92) 100%),
+    url('/assets/services-bg.jpg') center center / cover no-repeat !important;
+}
+
+body:not(.dark-theme) #work {
+  background:
+    linear-gradient(180deg, rgba(251, 242, 228, 0.92) 0%, rgba(251, 242, 228, 0.12) 16%, rgba(251, 242, 228, 0.12) 84%, rgba(251, 242, 228, 0.92) 100%),
+    url('/assets/work-bg.jpg') center center / cover no-repeat !important;
+}
+
+body:not(.dark-theme) #leadership {
+  background:
+    linear-gradient(180deg, rgba(251, 242, 228, 0.92) 0%, rgba(251, 242, 228, 0.12) 16%, rgba(251, 242, 228, 0.12) 84%, rgba(251, 242, 228, 0.92) 100%),
+    url('/assets/leadership-bg.jpg') center center / cover no-repeat !important;
 }
 
 body:not(.dark-theme) .exec-card,
