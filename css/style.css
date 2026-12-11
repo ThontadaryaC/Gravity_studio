@@ -896,8 +896,7 @@ section {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: clamp(6.5rem, 13vh, 8.5rem);
-  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+  padding: clamp(6.5rem, 13vh, 8.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 6vh, 4.5rem);
   position: relative;
   overflow: hidden;
   background: #fbf2e4 url('/assets/hero-cinematic.jpg') center center / cover no-repeat;
@@ -995,12 +994,12 @@ body.dark-theme .dot-black-2 {
 }
 
 .hero-container {
-  max-width: 1280px;
+  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 5;
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  padding: 0;
 }
 
 /* Top Ecosystem Pill */
@@ -10716,6 +10715,16 @@ body.dark-theme .deck-dot.active {
   clear: both !important;
 }
 
+#leadership .section-header {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+#leadership .leadership-grid {
+  justify-content: center;
+}
+
 @media (max-width: 768px) {
   .exec-stacked-deck-stage {
     max-width: 100% !important;
@@ -12016,10 +12025,10 @@ body:not(.dark-theme) .stat-card {
   position: relative;
   background-color: #f6e7d2 !important;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M138 0 L134 9 L126 15 L121 24 L111 28 L104 37 L93 39 L86 49 L74 52 L67 61 M121 24 L128 34 L136 41 M104 37 L107 49 L101 58 M93 39 L85 31 L76 28' stroke='%23fffaf2' stroke-opacity='0.82' stroke-width='2.2' transform='translate(-1.2,1.2)'/%3E%3Cpath d='M138 0 L134 9 L126 15 L121 24 L111 28 L104 37 L93 39 L86 49' stroke='%232e0308' stroke-opacity='0.78' stroke-width='2'/%3E%3Cpath d='M86 49 L74 52 L67 61 L57 63 M121 24 L128 34 L136 41 L144 45 M104 37 L107 49 L101 58 M93 39 L85 31 L76 28' stroke='%233d040b' stroke-opacity='0.52' stroke-width='1.05'/%3E%3Cpolygon points='121,24 117,27 123,28' fill='%232e0308' fill-opacity='0.65'/%3E%3Cpolygon points='104,37 100,39 105,42' fill='%232e0308' fill-opacity='0.55'/%3E%3Cpath d='M150 26 L139 30 L132 37' stroke='%233d040b' stroke-opacity='0.35' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 150 L16 141 L24 135 L29 126 L39 122 L46 113 L57 111 L64 101 L76 98 L83 89 M29 126 L22 116 L14 109 M46 113 L43 101 L49 92 M57 111 L65 119 L74 122' stroke='%23fffaf2' stroke-opacity='0.82' stroke-width='2.2' transform='translate(1.2,-1.2)'/%3E%3Cpath d='M12 150 L16 141 L24 135 L29 126 L39 122 L46 113 L57 111 L64 101' stroke='%232e0308' stroke-opacity='0.78' stroke-width='2'/%3E%3Cpath d='M64 101 L76 98 L83 89 L93 87 M29 126 L22 116 L14 109 L6 105 M46 113 L43 101 L49 92 M57 111 L65 119 L74 122' stroke='%233d040b' stroke-opacity='0.52' stroke-width='1.05'/%3E%3Cpolygon points='29,126 33,123 27,122' fill='%232e0308' fill-opacity='0.65'/%3E%3Cpolygon points='46,113 50,111 45,108' fill='%232e0308' fill-opacity='0.55'/%3E%3Cpath d='M0 124 L11 120 L18 113' stroke='%233d040b' stroke-opacity='0.35' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 0 L16 9 L24 15 L29 24 L39 28 L46 37 L57 39 L64 49 L76 52 L83 61 M29 24 L22 34 L14 41 M46 37 L43 49 L49 58 M57 39 L65 31 L74 28' stroke='%23fffaf2' stroke-opacity='0.82' stroke-width='2.2' transform='translate(1.2,1.2)'/%3E%3Cpath d='M12 0 L16 9 L24 15 L29 24 L39 28 L46 37 L57 39 L64 49' stroke='%232e0308' stroke-opacity='0.78' stroke-width='2'/%3E%3Cpath d='M64 49 L76 52 L83 61 L93 63 M29 24 L22 34 L14 41 L6 45 M46 37 L43 49 L49 58 M57 39 L65 31 L74 28' stroke='%233d040b' stroke-opacity='0.52' stroke-width='1.05'/%3E%3Cpolygon points='29,24 33,27 27,28' fill='%232e0308' fill-opacity='0.65'/%3E%3Cpolygon points='46,37 50,39 45,42' fill='%232e0308' fill-opacity='0.55'/%3E%3Cpath d='M0 26 L11 30 L18 37' stroke='%233d040b' stroke-opacity='0.35' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M138 150 L134 141 L126 135 L121 126 L111 122 L104 113 L93 111 L86 101 L74 98 L67 89 M121 126 L128 116 L136 109 M104 113 L107 101 L101 92 M93 111 L85 119 L76 122' stroke='%23fffaf2' stroke-opacity='0.82' stroke-width='2.2' transform='translate(-1.2,-1.2)'/%3E%3Cpath d='M138 150 L134 141 L126 135 L121 126 L111 122 L104 113 L93 111 L86 101' stroke='%232e0308' stroke-opacity='0.78' stroke-width='2'/%3E%3Cpath d='M86 101 L74 98 L67 89 L57 87 M121 126 L128 116 L136 109 L144 105 M104 113 L107 101 L101 92 M93 111 L85 119 L76 122' stroke='%233d040b' stroke-opacity='0.52' stroke-width='1.05'/%3E%3Cpolygon points='121,126 117,123 123,122' fill='%232e0308' fill-opacity='0.65'/%3E%3Cpolygon points='104,113 100,111 105,108' fill='%232e0308' fill-opacity='0.55'/%3E%3Cpath d='M150 124 L139 120 L132 113' stroke='%233d040b' stroke-opacity='0.35' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(145deg, #fffaf2 0%, #f6e7d2 55%, #ebd5b7 100%) !important;
-  background-position: top right, bottom left, center !important;
+  background-position: top left, bottom right, center !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
   background-size: 150px 150px, 150px 150px, 100% 100% !important;
   border: 1px solid rgba(104, 6, 19, 0.22) !important;
