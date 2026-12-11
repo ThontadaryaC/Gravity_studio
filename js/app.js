@@ -10618,3 +10618,91 @@ function initExecutiveDossierDrawers() {
 window.initExecutiveDossierDrawers = initExecutiveDossierDrawers;
 
 
+
+/* --- SLIM HOMEPAGE & MORE SUBPAGE VIEW SWITCHER --- */
+(function initSlimHomepageRouter() {
+  const SUBPAGE_IDS = new Set([
+    'digital-products',
+    'gallery',
+    'revenue',
+    'hierarchy',
+    'timeline',
+    'departments',
+    'testimonials',
+    'faq'
+  ]);
+  const HOME_IDS = new Set(['hero', 'services', 'work', 'leadership']);
+
+  function ensureBackButton(section) {
+    if (section.querySelector('.subpage-back-bar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'subpage-back-bar';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'subpage-back-btn';
+    btn.innerHTML = '<span>&#8592; Back to Home</span>';
+    btn.addEventListener('click', () => {
+      showHomeSection('hero');
+      history.replaceState(null, '', '#hero');
+    });
+    bar.appendChild(btn);
+    section.insertBefore(bar, section.firstChild);
+  }
+
+  function showSubpage(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    document.body.classList.add('subpage-active');
+    SUBPAGE_IDS.forEach((secId) => {
+      const el = document.getElementById(secId);
+      if (el) el.classList.toggle('subpage-visible', secId === id);
+    });
+    ensureBackButton(target);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showHomeSection(id) {
+    document.body.classList.remove('subpage-active');
+    SUBPAGE_IDS.forEach((secId) => {
+      const el = document.getElementById(secId);
+      if (el) el.classList.remove('subpage-visible');
+    });
+    const target = document.getElementById(id);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 20);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href').slice(1);
+    if (SUBPAGE_IDS.has(hash)) {
+      e.preventDefault();
+      showSubpage(hash);
+      history.pushState(null, '', '#' + hash);
+    } else if (HOME_IDS.has(hash) && document.body.classList.contains('subpage-active')) {
+      e.preventDefault();
+      showHomeSection(hash);
+      history.pushState(null, '', '#' + hash);
+    }
+  });
+
+  function syncFromHash() {
+    const hash = window.location.hash.slice(1);
+    if (SUBPAGE_IDS.has(hash)) {
+      showSubpage(hash);
+    } else if (document.body.classList.contains('subpage-active')) {
+      showHomeSection(HOME_IDS.has(hash) ? hash : 'hero');
+    }
+  }
+
+  window.addEventListener('hashchange', syncFromHash);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncFromHash);
+  } else {
+    syncFromHash();
+  }
+})();

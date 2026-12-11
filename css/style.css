@@ -5587,6 +5587,10 @@ body.dark-theme .window-header {
   display: none !important;
 }
 
+.mobile-drawer-contact-card {
+  display: none;
+}
+
 @media (max-width: 768px) {
   /* MASTER MOBILE HEADER ARCHITECTURE - UNIFIED LUXURY TOP BAR */
   header {
@@ -6275,9 +6279,9 @@ body.dark-theme .window-header {
   }
 
   .mobile-drawer-btn.call-cta {
-    background: linear-gradient(135deg, rgba(225, 29, 72, 0.1) 0%, rgba(225, 29, 72, 0.04) 100%);
-    border: 1px solid rgba(225, 29, 72, 0.3);
-    color: #e11d48;
+    background: linear-gradient(135deg, rgba(140, 13, 31, 0.12) 0%, rgba(140, 13, 31, 0.05) 100%);
+    border: 1px solid rgba(140, 13, 31, 0.35);
+    color: #8c0d1f;
   }
 
   body.dark-theme .mobile-drawer-btn.call-cta {
@@ -11986,4 +11990,78 @@ body:not(.dark-theme) .service-cta-btn {
   background: linear-gradient(135deg, #8c0d1f 0%, #5e0511 100%);
   color: #fffaf2;
   border-color: rgba(104, 6, 19, 0.4);
+}
+
+/* --- SLIM HOMEPAGE & MORE SUBPAGE VIEW SWITCHER --- */
+#digital-products,
+#gallery,
+#revenue,
+#hierarchy,
+#timeline,
+#departments,
+#testimonials,
+#faq {
+  display: none;
+}
+
+body.subpage-active #hero,
+body.subpage-active #services,
+body.subpage-active #work,
+body.subpage-active #leadership {
+  display: none !important;
+}
+
+#digital-products.subpage-visible,
+#gallery.subpage-visible,
+#revenue.subpage-visible,
+#hierarchy.subpage-visible,
+#timeline.subpage-visible,
+#departments.subpage-visible,
+#testimonials.subpage-visible,
+#faq.subpage-visible {
+  display: block !important;
+  padding-top: clamp(6.5rem, 12vh, 8rem) !important;
+  min-height: 75vh;
+  animation: subpageFadeIn 0.35s ease-out;
+}
+
+@keyframes subpageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subpage-back-bar {
+  max-width: 1280px;
+  margin: 0 auto 1.5rem auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+}
+
+.subpage-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8c0d1f 0%, #5e0511 100%);
+  color: #fffaf2;
+  font-family: var(--font-headline);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(104, 6, 19, 0.35);
+  box-shadow: 0 4px 14px rgba(61, 4, 11, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subpage-back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(61, 4, 11, 0.3);
 }
